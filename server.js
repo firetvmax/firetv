@@ -61,14 +61,26 @@ async function isValidDynamicRoute(parts) {
   return false;
 }
 
-function sendFile(req, res, target) {
-  const headers = { 'Content-Type': types[path.extname(target).toLowerCase()] || 'application/octet-stream' };
-  res.writeHead(200, headers);
+function sendFile(req, res, target, requestPath) {
+  res.setHeader('Content-Type', types[path.extname(target).toLowerCase()] || 'application/octet-stream');
+  if (requestPath === '/robots.txt' || requestPath === '/sitemap.xml') res.setHeader('Cache-Control', 'public, max-age=3600');
+  else if (/\.(?:css|js)$/i.test(target)) res.setHeader('Cache-Control', target.endsWith('config.js') ? 'no-cache' : 'public, max-age=300');
+  else if (target.startsWith(path.join(root, 'img') + path.sep)) res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
+  else res.setHeader('Cache-Control', 'no-cache');
+  if (/^\/(?:manager(?:\/|$)|connexion(?:\/|$)|inscription(?:\/|$)|oubli(?:\/|$)|sans-compte(?:\/|$)|compte(?:\/|$)|commande(?:\/|$)|commander(?:\/|$)|commandes(?:\/|$)|abonnements(?:\/|$)|profil(?:\/|$)|nouveau-mot-de-passe(?:\/|$)|verifier-email(?:\/|$))/.test(requestPath)) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
+  res.writeHead(200);
   if (req.method === 'HEAD') return res.end();
   fs.createReadStream(target).pipe(res);
 }
 
 http.createServer(async (req, res) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { Allow: 'GET, HEAD' });
     return res.end('Method not allowed');
@@ -79,8 +91,15 @@ http.createServer(async (req, res) => {
   catch { res.writeHead(400); return res.end('Bad request'); }
 
   const parts = pathname.split('/').filter(Boolean);
-  if (parts.some((part) => part === '.' || part === '..' || part.startsWith('.'))) {
+  const internalRoots = new Set(['.git', '.github', 'docs', 'supabase', 'tools', 'node_modules']);
+  const internalFiles = new Set(['README.md', 'package.json', 'sitemap-pages.json']);
+  if (parts.some((part) => part === '.' || part === '..' || part.startsWith('.') || internalRoots.has(part.toLowerCase())) ||
+      internalFiles.has(parts.at(-1)) || /\.(?:md|sql|mjs|map|log|bak)$/i.test(parts.at(-1) || '')) {
     res.writeHead(404); return res.end('Not found');
+  }
+
+  if (pathname === '/index.html') {
+    res.writeHead(301, { Location: '/' }); return res.end();
   }
 
   let target = path.resolve(root, `.${pathname}`);
@@ -90,18 +109,18 @@ http.createServer(async (req, res) => {
   try {
     if (fs.statSync(target).isDirectory()) target = path.join(target, 'index.html');
   } catch {}
-  if (fs.existsSync(target) && fs.statSync(target).isFile()) return sendFile(req, res, target);
+  if (fs.existsSync(target) && fs.statSync(target).isFile()) return sendFile(req, res, target, pathname);
 
   if (parts[0] === 'manager') {
     const managerShell = path.join(root, 'manager', 'index.html');
-    if (fs.existsSync(managerShell) && parts.length <= 1) return sendFile(req, res, managerShell);
+    if (fs.existsSync(managerShell) && parts.length <= 3) return sendFile(req, res, managerShell, pathname);
   }
 
-  if (shellRoutes.has(parts[0]) && parts.length <= 3) return sendFile(req, res, path.join(root, 'index.html'));
+  if (shellRoutes.has(parts[0]) && parts.length <= 3) return sendFile(req, res, path.join(root, 'index.html'), pathname);
 
   if (['appareil', 'offre', 'guide'].includes(parts[0])) {
     try {
-      if (await isValidDynamicRoute(parts)) return sendFile(req, res, path.join(root, 'index.html'));
+      if (await isValidDynamicRoute(parts)) return sendFile(req, res, path.join(root, 'index.html'), pathname);
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       return res.end('Not found');
     } catch (error) {
