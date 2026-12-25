@@ -435,6 +435,9 @@ const offerDevices = (o) => (o.deviceIds || []).map((id) => findBy(S.devices, id
 function sectionHead(title, sub) {
   return h`<header class="section-head"><h2 class="display">${title}</h2>${sub ? h`<p>${sub}</p>` : ''}</header>`;
 }
+function pageSectionHead(title, sub) {
+  return h`<header class="section-head"><h1 class="display">${title}</h1>${sub ? h`<p>${sub}</p>` : ''}</header>`;
+}
 function deviceIcons(list) {
   if (!list.length) return '';
   return h`<ul class="offer-devices" aria-label="Appareils compatibles">${list.map((d) => h`<li>${icon(d.icon)}<span>${d.name}</span></li>`)}</ul>`;
@@ -878,7 +881,7 @@ function pContent() {
 }
 
 function pOffers() {
-  return h`${pageHero(sectionHead(setting('offers.title'), setting('offers.subtitle')))}
+  return h`${pageHero(pageSectionHead(setting('offers.title'), setting('offers.subtitle')))}
 <section class="section pt0"><div class="wrap">${offersRows(activeOffers())}</div></section>
 <section class="section section-alt"><div class="wrap">${sectionHead(setting('devices.title'), setting('devices.subtitle'))}${compatSection(activeDevices())}</div></section>`;
 }
@@ -903,10 +906,10 @@ function pOffer(slug) {
 </div></section>`;
 }
 function pDevices() {
-  return h`${pageHero(sectionHead(setting('devices.title'), setting('devices.subtitle')))}<section class="section pt0"><div class="wrap">${compatSection(activeDevices())}</div></section>`;
+  return h`${pageHero(pageSectionHead(setting('devices.title'), setting('devices.subtitle')))}<section class="section pt0"><div class="wrap">${compatSection(activeDevices())}</div></section>`;
 }
 function pInstall() {
-  return h`${pageHero(sectionHead(setting('install.title'), setting('install.subtitle')))}
+  return h`${pageHero(pageSectionHead(setting('install.title'), setting('install.subtitle')))}
 <section class="section pt0"><div class="wrap"><p class="step-label">${icon('filter')}Choisissez votre appareil</p>${devicesGrid(installDevices(), true)}${whatsappBox()}</div></section>`;
 }
 /** Procédures d'installation publiées, regroupées par appareil (ajoutées dans Manager → Guides). */
@@ -1015,7 +1018,7 @@ function pGuide(slug) {
 }
 function pHelp() {
   const faqs = S.faq.filter((f) => f.published !== false).sort(bySort);
-  return h`<section class="page-hero"><div class="wrap narrow">${sectionHead('AIDE & QUESTIONS FRÉQUENTES', 'Les réponses aux questions les plus posées.')}</div></section>
+  return h`<section class="page-hero"><div class="wrap narrow">${pageSectionHead('AIDE & QUESTIONS FRÉQUENTES', 'Les réponses aux questions les plus posées.')}</div></section>
 <section class="section pt0"><div class="wrap narrow">
   ${faqs.length ? faqList(faqs) : h`<div class="empty-card">${icon('help')}<h3>Aucune question pour le moment</h3><p>Écrivez-nous, nous vous répondrons rapidement.</p></div>`}
   <div class="help-links">
@@ -1046,7 +1049,7 @@ function socialHandle(key) {
 function pContact() {
   const c = customer();
   const snap = snapUser(); const wa = waNumber();
-  return h`<section class="page-hero"><div class="wrap">${sectionHead('CONTACTEZ-NOUS', setting('contact.intro'))}</div></section>
+  return h`<section class="page-hero"><div class="wrap">${pageSectionHead('CONTACTEZ-NOUS', setting('contact.intro'))}</div></section>
 <section class="section pt0"><div class="wrap">
   <div class="channels">
     ${contactChannel({ ic: 'camera', title: 'Snapchat', value: `@${snap}`, href: `https://www.snapchat.com/add/${encodeURIComponent(snap)}`, missing: !snap, label: 'Ouvrir Snapchat' })}
