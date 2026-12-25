@@ -1,0 +1,48 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co https://media.api-sports.io https://image.tmdb.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+/manager/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+/app.js
+  Cache-Control: public, max-age=300
+/styles.css
+  Cache-Control: public, max-age=300
+/config.js
+  Cache-Control: no-cache
+/img/*
+  Cache-Control: public, max-age=604800
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+/connexion
+  X-Robots-Tag: noindex, nofollow
+/inscription
+  X-Robots-Tag: noindex, nofollow
+/oubli
+  X-Robots-Tag: noindex, nofollow
+/sans-compte
+  X-Robots-Tag: noindex, nofollow
+/compte
+  X-Robots-Tag: noindex, nofollow
+/commande/*
+  X-Robots-Tag: noindex, nofollow
+/commander/*
+  X-Robots-Tag: noindex, nofollow
+/commandes
+  X-Robots-Tag: noindex, nofollow
+/abonnements
+  X-Robots-Tag: noindex, nofollow
+/profil
+  X-Robots-Tag: noindex, nofollow
+/nouveau-mot-de-passe
+  X-Robots-Tag: noindex, nofollow
+/verifier-email
+  X-Robots-Tag: noindex, nofollow

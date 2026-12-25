@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /manager
+Disallow: /compte
+Disallow: /commande
+Disallow: /commander
+Disallow: /commandes
+Disallow: /abonnements
+Disallow: /profil
+Disallow: /connexion
+Disallow: /inscription
+Disallow: /oubli
+Disallow: /sans-compte
+Disallow: /nouveau-mot-de-passe
+Disallow: /verifier-email
+
+Sitemap: https://www.firetvmax.store/sitemap.xml

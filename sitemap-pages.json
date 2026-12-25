@@ -1,0 +1,34 @@
+[
+ {
+  "loc": "https://www.firetvmax.store/",
+  "priority": "1.0"
+ },
+ {
+  "loc": "https://www.firetvmax.store/offres",
+  "priority": "0.9"
+ },
+ {
+  "loc": "https://www.firetvmax.store/appareils",
+  "priority": "0.8"
+ },
+ {
+  "loc": "https://www.firetvmax.store/installation",
+  "priority": "0.8"
+ },
+ {
+  "loc": "https://www.firetvmax.store/comparatif",
+  "priority": "0.7"
+ },
+ {
+  "loc": "https://www.firetvmax.store/contenu",
+  "priority": "0.6"
+ },
+ {
+  "loc": "https://www.firetvmax.store/aide",
+  "priority": "0.7"
+ },
+ {
+  "loc": "https://www.firetvmax.store/contact",
+  "priority": "0.6"
+ }
+]

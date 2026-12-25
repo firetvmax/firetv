@@ -1,0 +1,9 @@
+# SEO_CONTENT_PLAN — sujets préparés (à publier après validation des faits et des droits)
+Guides appareil (un par appareil réellement compatible, vérifié) : 1 Installer sur Fire TV Stick · 2 Android · 3 iPhone/iPad · 4 Smart TV Samsung · 5 Smart TV LG · 6 Android TV/Google TV · 7 ordinateur · 8 tablette Android.
+Application : 9 Configurer Smarters Player Lite · 10 Activer iRON TV Max · 11 Smarters vs iRON · 12 Où saisir identifiants/URL · 13 Erreur de connexion : checklist · 14 Mettre à jour l'application.
+Pratique : 15 Passer commande par WhatsApp · 16 Que recevez-vous après paiement · 17 Changer d'appareil · 18 Renouveler un abonnement · 19 Contrôle parental · 20 Favoris et recherche · 21 Guide TV/EPG.
+Dépannage : 22 Image qui saccade (débit) · 23 Wi‑Fi vs Ethernet · 24 Pas de son · 25 Écran noir · 26 Redémarrer l'appareil · 27 Vider le cache · 28 DNS/VPN : effets · 29 Heure/date incorrecte · 30 Application qui se ferme.
+Compte : 31 Créer un compte · 32 Mot de passe oublié · 33 Suivre une commande · 34 Gérer ses abonnements · 35 Modifier son profil.
+Confiance : 36 À propos de FireTV · 37 Contact et délais de réponse · 38 Politique de confidentialité en clair · 39 Paiement : moyens acceptés · 40 FireTV et Amazon : pas d'affiliation.
+Éducatif : 41 Qu'est-ce qu'un Fire TV Stick (neutre) · 42 Choisir un boîtier ou une Smart TV · 43 Résolutions HD/4K : prérequis réseau · 44 Utiliser plusieurs écrans · 45 Voyager avec son abonnement · 46 Sécurité des identifiants · 47 Éviter les arnaques de faux revendeurs · 48 Sauvegarder ses accès · 49 Glossaire (EPG, playlist, M3U : définitions neutres) · 50 FAQ générale.
+Tableau éditorial détaillé (intention, mots-clés, maillage) : à produire une fois les appareils/offres de production connus. Aucun contenu « chaînes » ou « sport » sans vérification des droits.
