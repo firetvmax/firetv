@@ -1,0 +1,21 @@
+name: SEO regression checks
+on:
+  pull_request:
+  push:
+    branches: [main, 'seo/**']
+permissions:
+  contents: read
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check server.js
+          node --check app.js
+          node --check tools/gen-sitemap.mjs
+      - name: Test HTTP routing with isolated catalog fixtures
+        run: node --test tools/seo-http.test.cjs
