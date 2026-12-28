@@ -24,6 +24,6 @@ test('SEO HTTP routing, metadata, compression and privacy headers', async () => 
     const html=await page.text();assert.match(html,/<h1>Test &amp; appareil<\/h1>/);assert.match(html,/canonical" href="https:\/\/www\.firetvmax\.store\/appareil\/test-device"/);assert.match(html,/Description unique/);
     for(const p of ['/appareil/unknown','/offres/unknown','/unknown','/server.js','/tools/seo-http.test.cjs']) assert.equal((await fetch(base+p)).status,404,p);
     const login=await fetch(base+'/connexion');assert.match(login.headers.get('x-robots-tag'),/noindex/);
-    const redirect=await fetch(base+'/offres?test=1',{headers:{host:'firetvmax-production.up.railway.app'},redirect:'manual'});assert.equal(redirect.status,308);assert.equal(redirect.headers.get('location'),'https://www.firetvmax.store/offres?test=1');
+    const redirect=await new Promise((resolve,reject)=>{require('node:http').get(base+'/offres?test=1',{headers:{Host:'firetvmax-production.up.railway.app'}},res=>{res.resume();resolve(res);}).on('error',reject);});assert.equal(redirect.statusCode,308);assert.equal(redirect.headers.location,'https://www.firetvmax.store/offres?test=1');
   } finally {child.kill();await new Promise(resolve=>child.once('exit',resolve));fs.rmSync(dir,{recursive:true,force:true});}
 });
