@@ -133,6 +133,18 @@ http.createServer(async (req, res) => {
   catch { res.writeHead(400); return res.end('Bad request'); }
 
   const parts = pathname.split('/').filter(Boolean);
+  const host = String(req.headers.host || '').toLowerCase().split(':')[0];
+  if (host === 'firetvmax-production.up.railway.app' || host === 'firetvmax.store') {
+    const incoming = new URL(req.url, 'http://localhost');
+    res.writeHead(308, { Location: SITE + incoming.pathname + incoming.search });
+    return res.end();
+  }
+  if (parts.length > 0 && !['manager','commander','commande','sans-compte','connexion','appareil','offre','guide'].includes(parts[0]) && shellRoutes.has(parts[0]) && parts.length > 1) {
+    if (!(parts.length === 2 && parts[1] === 'index.html')) { res.writeHead(404); return res.end('Not found'); }
+  }
+  if (parts.length === 2 && shellRoutes.has(parts[0]) && parts[1] === 'index.html') {
+    res.writeHead(301, { Location: '/' + parts[0] }); return res.end();
+  }
   const internalRoots = new Set(['.git', '.github', 'docs', 'supabase', 'tools', 'node_modules']);
   const internalFiles = new Set(['README.md', 'package.json', 'sitemap-pages.json']);
   if (parts.some((part) => part === '.' || part === '..' || part.startsWith('.') || internalRoots.has(part.toLowerCase())) ||
@@ -140,7 +152,7 @@ http.createServer(async (req, res) => {
     res.writeHead(404); return res.end('Not found');
   }
 
-  if (pathname === '/server.js' || pathname === '/_headers' || pathname === '/_redirects') { res.writeHead(404); return res.end('Not found'); }
+  if (pathname === '/server.js' || pathname === '/_headers' || pathname === '/_redirects' || pathname === '/railway.json' || pathname === '/railway.toml' || pathname === '/netlify.toml') { res.writeHead(404); return res.end('Not found'); }
   if (pathname === '/index.html') {
     res.writeHead(301, { Location: '/' }); return res.end();
   }
@@ -159,7 +171,7 @@ http.createServer(async (req, res) => {
     if (fs.existsSync(managerShell) && parts.length <= 3) return sendFile(req, res, managerShell, pathname);
   }
 
-  if (shellRoutes.has(parts[0]) && parts.length <= 3) return sendFile(req, res, path.join(root, 'index.html'), pathname);
+  if (shellRoutes.has(parts[0]) && parts.length <= (['commander','commande','sans-compte','connexion'].includes(parts[0]) ? 2 : 1)) return sendFile(req, res, path.join(root, 'index.html'), pathname);
 
   if (['appareil', 'offre', 'guide'].includes(parts[0])) {
     try {
