@@ -1546,19 +1546,41 @@ function trackVisit() {
 }
 /* ---------- SEO : description, canonical, robots, Open Graph (le HTML initial est prérendu par tools/build-seo.mjs) ---------- */
 const SEO_SITE = String(CFG.boutiqueUrl || location.origin).replace(/\/$/, '');
-const SEO_DESC = {
-  home: 'FireTV : abonnements pour regarder vos programmes sur Smart TV, Fire TV Stick, Android, iPhone et iPad. Offres, guides d’installation pas à pas et assistance par WhatsApp.',
-  offres: 'Découvrez les offres FireTV : durées et tarifs affichés clairement, commande par WhatsApp, accès fournis après paiement et guides d’installation inclus.',
-  appareils: 'Appareils compatibles avec FireTV : Smart TV, Fire TV Stick, Android, iPhone et iPad. Vérifiez le vôtre avant de commander.',
-  installation: 'Guides d’installation FireTV pas à pas : choisissez votre appareil puis votre application, avec captures d’écran.',
-  contenu: 'Univers et genres de contenus proposés avec les abonnements FireTV : films, séries, sport, jeunesse, documentaires.',
-  comparatif: 'Smarters Player Lite ou iRON TV Max ? Comparez les deux applications pour choisir la plus adaptée à votre appareil.',
-  aide: 'Aide FireTV : réponses aux questions fréquentes sur la commande, le paiement, l’installation et l’assistance.',
-  contact: 'Contactez FireTV par WhatsApp ou Snapchat pour une question sur une offre, une commande ou une installation.',
-  conditions: 'Conditions générales de vente et d’utilisation de FireTV.',
-  confidentialite: 'Politique de confidentialité de FireTV : données collectées, usage et droits.',
-  'mentions-legales': 'Mentions légales du site FireTV.',
+const SEO_PAGES = {
+  "home": {
+    "title": "FireTV — Votre divertissement, partout",
+    "desc": "FireTV : abonnements pour regarder vos programmes sur Smart TV, Fire TV Stick, Android, iPhone et iPad. Offres, guides d’installation pas à pas et assistance par WhatsApp."
+  },
+  "offres": {
+    "title": "Offres FireTV : formules et durées",
+    "desc": "Consultez les offres FireTV et leurs tarifs en vigueur. Vérifiez votre appareil, choisissez une application et retrouvez les étapes de commande."
+  },
+  "appareils": {
+    "title": "Appareils compatibles avec FireTV",
+    "desc": "Vérifiez les appareils compatibles avec FireTV : Smart TV, Fire TV Stick, Android, iPhone et iPad. La liste et les guides sont affichés sur le site."
+  },
+  "installation": {
+    "title": "Guides d’installation FireTV pas à pas",
+    "desc": "Choisissez votre appareil et suivez le guide d’installation FireTV correspondant. Comparez Smarters Player Lite et iRON TV Max si vous hésitez."
+  },
+  "comparatif": {
+    "title": "Smarters Player Lite ou iRON TV Max : comparatif",
+    "desc": "Comparez Smarters Player Lite et iRON TV Max : méthode de configuration, saisie des accès et choix selon votre appareil."
+  },
+  "contenu": {
+    "title": "Contenu et univers disponibles — FireTV",
+    "desc": "Consultez les univers présentés avec les offres FireTV. Le contenu disponible peut varier selon la source et l’appareil."
+  },
+  "aide": {
+    "title": "Aide FireTV : commande et installation",
+    "desc": "Trouvez de l’aide pour choisir une offre, vérifier un appareil, configurer votre application ou suivre les étapes d’installation FireTV."
+  },
+  "contact": {
+    "title": "Contact — FireTV",
+    "desc": "Contactez FireTV par WhatsApp ou Snapchat pour une question sur une offre, une commande ou une installation."
+  }
 };
+const SEO_DESC = Object.fromEntries(Object.entries(SEO_PAGES).map(([k,v])=>[k,v.desc]));
 function setMeta(sel, attr, val) {
   let el = document.head.querySelector(sel);
   if (!el) { el = document.createElement(sel.startsWith('link') ? 'link' : 'meta'); const m = sel.match(/\[(\w+)="([^"]+)"\]/); if (m) el.setAttribute(m[1], m[2]); document.head.appendChild(el); }
@@ -1569,16 +1591,21 @@ function applySeo(t) {
     if (window.SITE === 'manager') { setMeta('meta[name="robots"]', 'content', 'noindex, nofollow'); return; }
     const r0 = S.route[0];
     const pub = r0 === 'home' || (SEO_DESC[r0] && !['conditions', 'confidentialite', 'mentions-legales'].includes(r0)) || ['offre', 'appareil', 'guide'].includes(r0);
-    const known = pub && !document.querySelector('.error-page');
+    const known = pub && S.route.length <= (['offre','appareil','guide'].includes(r0) ? 2 : 1) && !document.querySelector('.error-page');
     setMeta('meta[name="robots"]', 'content', known ? 'index, follow, max-image-preview:large' : 'noindex, follow');
     const path = routeToPath(S.route);
     setMeta('link[rel="canonical"]', 'href', SEO_SITE + (path === '/' ? '/' : path));
     const h1 = document.querySelector('main h1, #app h1'); const dyn = h1 && ['offre', 'appareil', 'guide'].includes(r0) ? h1.textContent.trim() : '';
     if (dyn) document.title = `${dyn} — FireTV`;
-    const desc = SEO_DESC[r0 === 'home' ? 'home' : r0] || '';
-    if (desc && !dyn) setMeta('meta[name="description"]', 'content', desc);
+    const page = SEO_PAGES[r0];
+    if (page && !dyn) document.title = page.title;
+    const row = r0 === 'offre' ? activeOffers().find(x=>x.slug===S.route[1]) : r0 === 'appareil' ? activeDevices().find(x=>x.slug===S.route[1]) : r0 === 'guide' ? publishedGuides().find(x=>x.slug===S.route[1]) : null;
+    const desc = String(dyn ? (row?.intro || row?.description || dyn) : (page?.desc || document.title)).replace(/\s+/g,' ').trim().slice(0,155);
+    setMeta('meta[name="description"]', 'content', desc);
     setMeta('meta[property="og:title"]', 'content', document.title);
-    if (desc && !dyn) setMeta('meta[property="og:description"]', 'content', desc);
+    setMeta('meta[property="og:description"]', 'content', desc);
+    setMeta('meta[name="twitter:title"]', 'content', document.title);
+    setMeta('meta[name="twitter:description"]', 'content', desc);
     setMeta('meta[property="og:url"]', 'content', SEO_SITE + (path === '/' ? '/' : path));
   } catch { /* le SEO ne doit jamais bloquer l'affichage */ }
 }
